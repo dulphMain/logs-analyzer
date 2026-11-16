@@ -39,7 +39,7 @@ if from_url:
 	browser.get(url)
 	time.sleep(0.5)
 	html = browser.page_source
-	soup = BeautifulSoup(html, 'lxml')
+	soup = BeautifulSoup(html, 'html.parser')
 	frame = soup.find(id="rawframe")
 	waiting_time = 0.5
 	attempts_count = 0
@@ -48,7 +48,7 @@ if from_url:
 		browser.get(url)
 		time.sleep(waiting_time)
 		html = browser.page_source
-		soup = BeautifulSoup(html, 'lxml')
+		soup = BeautifulSoup(html, 'html.parser')
 		frame = soup.find(id="rawframe")
 		attempts_count += 1
 	
@@ -269,12 +269,12 @@ print(search_content(re, content, output), end="")
 
 #Experimental : invalid mod IDs
 re = r"Invalid modId found in file [A-Z]:(\\[\w*. -]+)*\\(.+\.jar,? ?) - ([\w' ]{2,64}) does not match the standard: \^\[a-z\]\[a-z0-9_\]\{1,63\}\$"
-output = "Mod %GROUP3% has an invalid modId in its file (not matching standards). Try updating it or removing it."
+output = "Mod `%GROUP3%` has an invalid modId in its file (not matching standards). Try updating it or removing it."
 print(search_content(re, content, output), end="")
 
 #Experimental : missing mods in jar
 re = r"net\.minecraftforge\.fml\.ModLoadingException: The Mod File [A-Z]:(?:\\[\w*. -]+)*\\(.+\.jar,? ?) has mods that were not found"
-output = "Mod %GROUP1% has mods that were not found in its file. Try updating it or removing it."
+output = "Mod `%GROUP1%` has mods that were not found in its file. Try updating it or removing it."
 print(search_content(re, content, output), end="")
 
 #Experimental : possibly broken mods
@@ -286,6 +286,7 @@ print(search_content(re, content, output), end="")
 #TODO : needs to be expanded
 re = r"Mod .([a-zA-Z0-9]+). requires .([a-zA-Z0-9]+). or\n\s+.Currently, .([a-zA-Z0-9]+). is .([a-zA-Z0-9.+-]+)"
 output = "Mod `%GROUP1%` requires `%GROUP2%`. Currently, `%GROUP4%` is `%GROUP5%`"
+print(search_content(re, content, output), end="")
 
 if not from_url:
 	opened.close()
