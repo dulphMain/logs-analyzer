@@ -220,7 +220,7 @@ print(search_content(re, content, output), end="")
 
 #Problem 19 (Legacy random source error debugging)
 re = r"java\.lang\.IllegalStateException: Accessing LegacyRandomSource from multiple threads"
-ouptut = """Some mod is accessing a single threaded resource from multiple threads, which breaks the game.
+output = """Some mod is accessing a single threaded resource from multiple threads, which breaks the game.
 
 Please install https://www.curseforge.com/minecraft/mc-mods/uwrad-forge then cause the issue again and resend logs to make this easier to diagnose."""
 print(search_content(re, content, output), end="")
